@@ -24,18 +24,17 @@ the immutable core source in [requirements-core.txt](requirements-core.txt):
 python3.11 -m venv .venv
 . .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install --index-url https://download.pytorch.org/whl/cpu 'torch==2.6.0+cpu'
+python -m pip install --index-url https://download.pytorch.org/whl/cpu 'torch==2.13.0+cpu'
 python -m pip install -r requirements-core.txt
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python scripts/check_core.py
 python -m pip check
 ```
 
-The reference is `particle-sliders-core==0.15.2` from
-[`b1f780decc516808cfd3019d5e5b674457161f86`](https://github.com/HyperGAN/particle-sliders/commit/b1f780decc516808cfd3019d5e5b674457161f86),
-which requires official `particlegan==0.11.1` and Torch `>=2.6,<3`. The CPU
-check verifies the pinned core install, uses the core's exhaustive ParticleGAN
-source manifest for `release-0.11.1`, and imports the shared engine, CLI, and
-CFP, CLABS and PSR APIs. [Compatibility contract](https://github.com/HyperGAN/particle-sliders/blob/b1f780decc516808cfd3019d5e5b674457161f86/packages/particle-sliders-core/COMPATIBILITY.md)
+Core 0.16.0 requires official `particlegan==0.16.0` and Torch `>=2.13,<3`.
+The CPU check verifies the pinned core install and ParticleGAN source
+manifest for `release-0.16.0`, confirms the stock Unified v17 recipe, and
+imports the shared engine, CLI, and CFP, CLABS and PSR APIs.
+[Compatibility contract](https://github.com/HyperGAN/particle-sliders/blob/317e0c1c1a234db5d440ab3fad97f50b62e0a04b/packages/particle-sliders-core/COMPATIBILITY.md)
 
 ## Experimental SD1.5 replay
 

@@ -5,7 +5,7 @@ import sys
 from importlib.metadata import distribution, version
 
 
-CORE_COMMIT = "b1f780decc516808cfd3019d5e5b674457161f86"
+CORE_COMMIT = "317e0c1c1a234db5d440ab3fad97f50b62e0a04b"
 
 
 def main():
@@ -14,7 +14,7 @@ def main():
 
     core = distribution("particle-sliders-core")
     installed = {"particle-sliders-core": core.version, "particlegan": version("particlegan")}
-    expected = {"particle-sliders-core": "0.15.2", "particlegan": "0.11.1"}
+    expected = {"particle-sliders-core": "0.16.0", "particlegan": "0.16.0"}
     if installed != expected:
         raise SystemExit(f"Install requirements-core.txt in a fresh environment: {installed}")
     source = json.loads(core.read_text("direct_url.json") or "{}")
@@ -27,6 +27,7 @@ def main():
     from particle_sliders.engine import ConditionalParticleGAN, validate_engine_domain
     from particle_sliders.prompt_steering import PromptSteering, psr_mse_loss
     from particle_sliders.session_cli import main as shared_cli
+    from particlegan import get_recipe
 
     # The public gate checks the installed PG source manifest without a model,
     # optimizer, training session, GPU allocation or network access.
@@ -35,8 +36,12 @@ def main():
                     calibrate_gate_budget, PromptSteering, psr_mse_loss)
     if not all(callable(entry_point) for entry_point in entry_points):
         raise SystemExit("A shared engine, CLI or steering entry point is unavailable.")
+    recipe = get_recipe()
+    if recipe.critic_formulation != "unified_v17" or recipe.ema_decay != 0:
+        raise SystemExit("Expected stock Unified v17 with weight EMA disabled.")
     print(json.dumps({"scope": "shared core only; no native SD trainer",
                       "versions": installed, "core_commit": CORE_COMMIT,
+                      "formulation": recipe.critic_formulation,
                       "steering_apis": ["CFP", "CLABS", "PSR"], **profile}, sort_keys=True))
 
 
