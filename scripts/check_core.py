@@ -5,7 +5,7 @@ import sys
 from importlib.metadata import distribution, version
 
 
-CORE_COMMIT = "e61aea24da8bbc427b04c779f0d628afd45303ed"
+CORE_COMMIT = "9700a8efb031fb0f52380578ab9a4ec8e9c1393a"
 
 
 def main():
