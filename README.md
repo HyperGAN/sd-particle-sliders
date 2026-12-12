@@ -34,7 +34,7 @@ Core 0.18.0 requires official `particlegan==0.18.0` and Torch `>=2.13,<3`.
 The CPU check verifies the pinned core install and ParticleGAN source
 manifest for `release-0.18.0`, confirms the stock Unified v20 recipe, and
 imports the shared engine, CLI, and CFP, CLABS and PSR APIs.
-[Compatibility contract](https://github.com/HyperGAN/particle-sliders/blob/e61aea24da8bbc427b04c779f0d628afd45303ed/packages/particle-sliders-core/COMPATIBILITY.md)
+[Compatibility contract](https://github.com/HyperGAN/particle-sliders/blob/9700a8efb031fb0f52380578ab9a4ec8e9c1393a/packages/particle-sliders-core/COMPATIBILITY.md)
 
 ## Experimental SD1.5 replay
 
