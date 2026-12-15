@@ -30,11 +30,11 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python scripts/check_core.py
 python -m pip check
 ```
 
-Core 0.18.0 requires official `particlegan==0.18.0` and Torch `>=2.13,<3`.
+Core 0.18.1 requires official `particlegan==0.18.1` and Torch `>=2.13,<3`.
 The CPU check verifies the pinned core install and ParticleGAN source
-manifest for `release-0.18.0`, confirms the stock Unified v20 recipe, and
+manifest for `release-0.18.1`, confirms the stock Unified v20 recipe, and
 imports the shared engine, CLI, and CFP, CLABS and PSR APIs.
-[Compatibility contract](https://github.com/HyperGAN/particle-sliders/blob/9700a8efb031fb0f52380578ab9a4ec8e9c1393a/packages/particle-sliders-core/COMPATIBILITY.md)
+[Compatibility contract](https://github.com/HyperGAN/particle-sliders/blob/9e3a89867cf98109c0cc8e8ef7800449697bfdd9/packages/particle-sliders-core/COMPATIBILITY.md)
 
 ## Experimental SD1.5 replay
 
