@@ -5,7 +5,7 @@ import sys
 from importlib.metadata import distribution, version
 
 
-CORE_COMMIT = "2ce2b835e326b48d1316dfcc4a9b628a7d84e82c"
+CORE_COMMIT = "34a7273c172cf4d6c3863c7e17137f876519c755"
 
 
 def main():
@@ -14,7 +14,7 @@ def main():
 
     core = distribution("particle-sliders-core")
     installed = {"particle-sliders-core": core.version, "particlegan": version("particlegan")}
-    expected = {"particle-sliders-core": "0.20.0", "particlegan": "0.20.0"}
+    expected = {"particle-sliders-core": "0.20.1", "particlegan": "0.20.1"}
     if installed != expected:
         raise SystemExit(f"Install requirements-core.txt in a fresh environment: {installed}")
     source = json.loads(core.read_text("direct_url.json") or "{}")
@@ -30,7 +30,7 @@ def main():
     from particlegan import get_recipe
 
     from hypergan.backend import verify_source
-    verify_source(version="0.20.0", sha256="c410d0aaabdba2032bfe1ac749c96d6c5f24da4e4a93c58376439760dd3790f9")
+    verify_source(version="0.20.1", sha256="8f44113905cdfe03252ed882764c6cd1d853c8b9a847e3e9c8b5143cf34783f0")
     profile = validate_engine_domain([1, 4, 8, 8], response_domain="continuous_field")
     entry_points = (ConditionalParticleGAN, shared_cli, ActivationGate, CLABSParameters,
                     calibrate_gate_budget, PromptSteering, psr_mse_loss)
