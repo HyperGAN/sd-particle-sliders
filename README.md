@@ -34,7 +34,7 @@ Core 0.20.1 requires official `particlegan==0.20.1` and Torch `>=2.13,<3`.
 The CPU check verifies the pinned core install and ParticleGAN source
 manifest for `release-0.20.1`, confirms the stock Unified v22 recipe, and
 imports the shared engine, CLI, and CFP, CLABS and PSR APIs.
-[Compatibility contract](https://github.com/HyperGAN/particle-sliders/blob/34a7273c172cf4d6c3863c7e17137f876519c755/packages/particle-sliders-core/COMPATIBILITY.md)
+[Compatibility contract](https://github.com/HyperGAN/particle-sliders/blob/8648327d94919549e57a06978dad1c800f3995f9/packages/particle-sliders-core/COMPATIBILITY.md)
 
 ## Experimental SD1.5 replay
 
